@@ -1,0 +1,25 @@
+{
+  "name": "عصر ستور - Asar store حضور وانصراف",
+  "short_name": "Asar store",
+  "description": "نظام تسجيل الحضور والانصراف بالموقع الجغرافي والكاميرا الحية لـ عصر ستور - Asar store",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
