@@ -1038,28 +1038,29 @@
                 workLng: lng,
                 allowedRadius: radius,
                 startHour: startH,
-                endHour: endH
+                endHour: endHs
             };
 
-            localStorage.setItem('att_settings', JSON.stringify(appSettings));
-            document.getElementById('shift-hours-badge').textContent = `${formatHour12(startH)} - ${formatHour12(endH)}`;
-            
-            // إعادة حساب المسافة بناءً على الإعدادات الجديدة
-            if (userLocation.lat && userLocation.lng) {
-                updateUserLocation(userLocation.lat, userLocation.lng, true);
-            }
-            showToast('تم حفظ إعدادات مقر العمل والمواعيد بنجاح', 'success');
-        }
+           localStorage.setItem('att_settings', JSON.stringify(appSettings));
+  document.getElementById('shift-hours-badge').textContent = `${formatHour12(startH)} - ${formatHour12(endH)}`;
+  document.getElementById('place-label-display').textContent = `المسافة من ${appSettings.placeName}`;
 
-        function renderAdminView() {
-            const total = attendanceRecords.length;
-            const ontime = attendanceRecords.filter(r => r.status === 'في الموعد').length;
-            const late = total - ontime;
+  // إعادة حساب المسافة بناءً على الإعدادات الجديدة
+  if (userLocation.lat && userLocation.lng) {
+    updateUserLocation(userLocation.lat, userLocation.lng, true);
+  }
 
-            document.getElementById('stat-total').textContent = total;
-            document.getElementById('stat-ontime').textContent = ontime;
-            document.getElementById('stat-late').textContent = late;
+  showToast(`تم حفظ إعدادات ${appSettings.placeName} والمواعيد بنجاح`, 'success');
+}
 
+function renderAdminView() {
+  const total = attendanceRecords.length;
+  const ontime = attendanceRecords.filter(r => r.status === 'ontime').length;
+  const late = total - ontime;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-ontime').textContent = ontime;
+  document.getElementById('stat-late').textContent = late;
             const listEl = document.getElementById('admin-records-list');
             if (total === 0) {
                 listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">لا توجد سجلات حضور مسجلة حتى الآن.</p>`;
