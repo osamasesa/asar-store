@@ -1268,6 +1268,72 @@ if (sessionStorage.getItem('asar_admin_auth') !== '1') {
             ctx.font = '12px monospace';
             ctx.fillText(`GPS: ${coords}`, 180, 445);
             return c.toDataURL('image/jpeg', 0.75);
+           let currentFacingMode = 'user'; // 'user' أمامية | 'environment' خلفية
+        let appAudioCtx = null;
+
+        function getAudioContext() {
+            if (!appAudioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    appAudioCtx = new AudioCtx();
+                }
+            }
+            if (appAudioCtx && appAudioCtx.state === 'suspended') {
+                appAudioCtx.resume().catch(() => {});
+            }
+            return appAudioCtx;
+        }
+
+        function playTapTone(freq = 640, duration = 0.07, volume = 0.08) {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.01);
+            } catch (e) {}
+        }
+
+        async function toggleCameraFacing() {
+            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+            if (typeof openCameraModal === 'function') {
+                await openCameraModal();
+            }
+        }
+
+        // ضبط الوقت الحقيقي كوضع افتراضي وتحديث المحاكاة
+        if (typeof simulationState !== 'undefined') {
+            simulationState.enabled = false;
+            simulationState.mode = 'real';
+            const simToggle = document.getElementById('sim-toggle');
+            const controls = document.getElementById('sim-controls');
+            if (simToggle) simToggle.checked = false;
+            if (controls) controls.classList.add('opacity-40', 'pointer-events-none');
+            if (typeof updateClockAndStatus === 'function') updateClockAndStatus();
+            if (typeof renderEmployeeView === 'function') renderEmployeeView();
+        }
+
+        // تشغيل نغمة خفيفة مع كل نقرة داخل التطبيق
+        document.addEventListener('click', function (e) {
+            const clickable = e.target.closest('button, a, select, label');
+            if (clickable) {
+                playTapTone(620, 0.06, 0.07);
+            }
+        }, true); 
         }
     </script>
 </body>
@@ -1277,7 +1343,7 @@ if (sessionStorage.getItem('asar_admin_auth') !== '1') {
       navigator.serviceWorker.register('./sw.js').catch((err) => {
         console.log('ServiceWorker error:', err);
       });
-    });
+ip    });
   }
 </script>
 </html>
