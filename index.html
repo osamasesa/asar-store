@@ -1155,6 +1155,33 @@ function renderAdminView() {
             const navAdmin = document.getElementById('nav-admin');
             const navEmpBg = document.getElementById('nav-employee-icon-bg');
             const navAdminBg = document.getElementById('nav-admin-icon-bg');
+   if (tab !== 'employee') {
+  const adminPass = '0000';
+  if (sessionStorage.getItem('asar_admin_auth') !== '1') {
+    const entered = prompt('أدخل كلمة مرور لوحة الإدارة:');
+    if (entered !== adminPass) {
+      if (typeof showToast === 'function') {
+        showToast('كلمة المرور غير صحيحة', 'error');
+      } else {
+        alert('كلمة المرور غير صحيحة');
+      }
+      return;
+    }
+    sessionStorage.setItem('asar_admin_auth', '1');
+  }
+}         const adminPass = '0000';
+if (sessionStorage.getItem('asar_admin_auth') !== '1') {
+  const entered = prompt('أدخل كلمة مرور لوحة الإدارة:');
+  if (entered !== adminPass) {
+    if (typeof showToast === 'function') {
+      showToast('كلمة المرور غير صحيحة', 'error');
+    } else {
+      alert('كلمة المرور غير صحيحة');
+    }
+    return;
+  }
+  sessionStorage.setItem('asar_admin_auth', '1');
+}
 
             if (tab === 'employee') {
                 empView.classList.remove('hidden');
